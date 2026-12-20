@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+    <title>Menu</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="menu-style.css">
+</head>
+<body>
+    <div class="menu-container" role="menu">
+        <div class="menu-section">
+            <span class="section-label">Zoom</span>
+            <div class="zoom-controls">
+                <button id="zoom-out" class="zoom-btn" aria-label="Zoom out">−</button>
+                <span id="zoom-value" class="zoom-text">100%</span>
+                <button id="zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
+            </div>
+        </div>
+        <div class="menu-divider"></div>
+        <button class="menu-item" role="menuitem" data-page="profiles">Profiles</button>
+        <button class="menu-item" role="menuitem" data-page="settings">Settings</button>
+    </div>
+    <script src="menu-renderer.js"></script>
+</body>
+</html>

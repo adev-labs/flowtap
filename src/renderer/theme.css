@@ -1,0 +1,164 @@
+/* Design tokens and base styles shared by every window and page.
+   The dark palette is the default; the light one applies when the app's theme
+   (Settings → Appearance, or the system setting) is light. */
+
+:root {
+  color-scheme: dark;
+
+  --bg-main: #0f172a;
+  --bg-secondary: rgba(30, 41, 59, 0.7);
+  --bg-tertiary: rgba(51, 65, 85, 0.4);
+  --surface: #111a2e;
+  --surface-raised: #17223a;
+  --surface-hover: rgba(148, 163, 184, 0.08);
+  --surface-active: rgba(99, 102, 241, 0.16);
+  --input-bg: rgba(15, 23, 42, 0.6);
+  --well-bg: rgba(15, 23, 42, 0.55);
+  --editor-bg: #0b1222;
+  --canvas-bg: #0c1424;
+  --overlay-bg: rgba(2, 6, 23, 0.6);
+
+  --text-main: #f8fafc;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.05);
+  --border-bright: rgba(255, 255, 255, 0.15);
+  /* Mixed into backgrounds for light-on-dark highlights. */
+  --tint: #ffffff;
+  --neutral: #94a3b8;
+
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-text: #c7d2fe;
+  --success: #10b981;
+  --success-text: #6ee7b7;
+  --warning: #f59e0b;
+  --warning-text: #fcd34d;
+  --danger: #ef4444;
+  --danger-text: #fca5a5;
+  --info: #60a5fa;
+  --info-text: #93c5fd;
+  --note-bg: #1a2236;
+  --note-text: #fef9c3;
+
+  --method-get: #34d399;
+  --method-post: #fbbf24;
+  --method-put: #60a5fa;
+  --method-patch: #c084fc;
+  --method-delete: #f87171;
+  --method-other: #94a3b8;
+  --method-ws: #22d3ee;
+  --method-grpc: #4ade80;
+
+  --syntax-keyword: #c084fc;
+  --syntax-string: #86efac;
+  --syntax-number: #fbbf24;
+  --syntax-property: #93c5fd;
+  --syntax-comment: #64748b;
+  --syntax-function: #67e8f9;
+  --syntax-punctuation: #94a3b8;
+
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-node: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.35);
+
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 8px;
+  --radius-sm: 6px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg-main: #f4f6fb;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #eef1f6;
+    --surface: #fbfcfe;
+    --surface-raised: #ffffff;
+    --surface-hover: rgba(15, 23, 42, 0.05);
+    --surface-active: rgba(79, 70, 229, 0.1);
+    --input-bg: #ffffff;
+    --well-bg: #f1f4f9;
+    --editor-bg: #fbfcfe;
+    --canvas-bg: #f3f5f9;
+    --overlay-bg: rgba(15, 23, 42, 0.32);
+
+    --text-main: #0f172a;
+    --text-soft: #334155;
+    --text-muted: #526075;
+    --text-dim: #7c879a;
+
+    --border: rgba(15, 23, 42, 0.1);
+    --border-light: rgba(15, 23, 42, 0.06);
+    --border-bright: rgba(15, 23, 42, 0.16);
+    --tint: #0f172a;
+    --neutral: #64748b;
+
+    --accent: #4f46e5;
+    --accent-hover: #6366f1;
+    --accent-text: #4338ca;
+    --success: #059669;
+    --success-text: #047857;
+    --warning: #d97706;
+    --warning-text: #a85d05;
+    --danger: #dc2626;
+    --danger-text: #b91c1c;
+    --info: #2563eb;
+    --info-text: #1d4ed8;
+    --note-bg: #fffbea;
+    --note-text: #713f12;
+
+    --method-get: #059669;
+    --method-post: #c27c0e;
+    --method-put: #2563eb;
+    --method-patch: #9333ea;
+    --method-delete: #dc2626;
+    --method-other: #64748b;
+    --method-ws: #0891b2;
+    --method-grpc: #16a34a;
+
+    --syntax-keyword: #9333ea;
+    --syntax-string: #15803d;
+    --syntax-number: #b45309;
+    --syntax-property: #1d4ed8;
+    --syntax-comment: #8a94a6;
+    --syntax-function: #0e7490;
+    --syntax-punctuation: #64748b;
+
+    --shadow-lg: 0 12px 28px -8px rgba(15, 23, 42, 0.18), 0 6px 10px -6px rgba(15, 23, 42, 0.1);
+    --shadow-node: 0 4px 14px -6px rgba(15, 23, 42, 0.18);
+    --focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.22);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.45; }
+input, textarea, select { font: inherit; color: inherit; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--neutral) 26%, transparent); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+::-webkit-scrollbar-corner { background: transparent; }

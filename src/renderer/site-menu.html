@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+    <title>Site menu</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="menu-style.css">
+</head>
+<body>
+    <div class="menu-container" role="menu">
+        <div class="site-header">
+            <span id="site-hostname" class="hostname">Loading…</span>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-list">
+            <button id="site-mute" class="menu-item" role="menuitem"><span id="mute-label">Mute site</span></button>
+            <button id="site-clear-data" class="menu-item danger" role="menuitem">Clear site data</button>
+        </div>
+    </div>
+    <script src="site-menu-renderer.js"></script>
+</body>
+</html>

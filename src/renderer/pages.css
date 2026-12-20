@@ -1,0 +1,159 @@
+/* Profiles and Settings: a list on the left, a form on the right. */
+
+.page-layout { display: flex; height: 100vh; overflow: hidden; background: var(--bg-main); }
+.page-layout .side-panel { border-right: 1px solid var(--border); }
+.page-content { flex: 1; min-width: 0; overflow-y: auto; padding: 32px 40px 48px; user-select: text; }
+.page-form { max-width: 720px; display: flex; flex-direction: column; gap: 28px; }
+
+.page-header { display: flex; align-items: center; gap: 14px; }
+.page-header-icon {
+  width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px;
+  background: var(--surface-active); color: var(--accent-text);
+}
+
+.form-section { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.form-section:last-of-type { border-bottom: none; }
+.form-section h2 { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.field.grow { flex: 2; }
+.form-error {
+  padding: 10px 12px; border-radius: var(--radius); font-size: 12.5px;
+  background: color-mix(in srgb, var(--danger) 8%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); color: var(--danger-text);
+}
+.form-actions { display: flex; align-items: center; gap: 8px; }
+
+.profile-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--text-dim); }
+
+.nav-item { min-height: 38px; color: var(--text-muted); }
+.nav-item.active { color: var(--text-main); }
+
+.setting { display: flex; align-items: center; gap: 24px; padding: 4px 0; }
+.setting-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.setting-text strong { font-weight: 600; font-size: 13.5px; }
+.setting-control { flex-shrink: 0; }
+.setting-control .select { min-width: 180px; }
+.setting-control .port-input { width: 96px; }
+
+/* Capture traffic: one column of sections. */
+.capture-layout .page-content { display: flex; justify-content: center; }
+.capture-page { width: 100%; }
+.capture-title { font-size: 20px; font-weight: 650; }
+.capture-list, .capture-app-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.capture-app-list { max-height: 420px; overflow-y: auto; }
+.capture-row, .capture-check { display: flex; align-items: center; gap: 12px; padding: 9px 12px; min-height: 48px; }
+.capture-row + .capture-row, .capture-check + .capture-check { border-top: 1px solid var(--border); }
+.capture-row.active { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.capture-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.capture-row-text strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.capture-row .capture-row-text .hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.capture-row .form-actions { flex-shrink: 0; }
+.capture-app-icon { width: 28px; height: 28px; flex-shrink: 0; object-fit: contain; }
+.capture-app-icon.missing, .capture-app-icon.generic { display: grid; place-items: center; border-radius: 7px; background: var(--surface-active); color: var(--text-muted); }
+.capture-group { padding: 8px 12px 4px; font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); border-top: 1px solid var(--border); }
+.capture-group:first-child { border-top: none; }
+.capture-check.ok > svg { color: var(--success, #10b981); }
+.capture-check.todo > svg { color: var(--warning, #f59e0b); }
+.capture-search { display: flex; gap: 8px; align-items: center; }
+.capture-search input { flex: 1; }
+.capture-page .setting-control .form-actions input { width: 260px; }
+.capture-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Traffic: a toolbar over the table of requests and, once one is picked, its details.
+   The page and the list are size containers: columns and labels give way as they narrow. */
+.traffic-page { flex: 1; min-width: 0; display: flex; flex-direction: column; container: traffic / inline-size; }
+.traffic-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.traffic-title { font-size: 16px; font-weight: 650; margin-right: 4px; }
+.traffic-source-slot { flex: 0 1 240px; min-width: 150px; }
+.traffic-source-slot .traffic-source { width: 100%; }
+.traffic-toolbar .traffic-search { flex: 1 1 200px; min-width: 140px; }
+.traffic-toolbar .segmented { align-self: center; flex-wrap: nowrap; }
+.traffic-toolbar .segment { padding-inline: 8px; }
+.traffic-actions { margin-left: auto; display: flex; gap: 6px; }
+@container traffic (max-width: 1080px) {
+  .traffic-action > span:not(.icon) { display: none; }
+  .traffic-action { padding-inline: 7px; }
+}
+@container traffic (max-width: 640px) { .traffic-title { display: none; } }
+
+.traffic-banner {
+  display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 12.5px; border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--warning) 8%, transparent); color: var(--text-soft);
+}
+.traffic-banner span { flex: 1; }
+
+.traffic-split { flex: 1; min-height: 0; display: flex; }
+.traffic-list { flex: 1; min-width: 0; display: flex; flex-direction: column; container: traffic-list / inline-size; }
+.traffic-resizer, .traffic-details { display: none; }
+.traffic-split.has-details .traffic-resizer { display: block; flex: 0 0 5px; margin: 0 -2px; cursor: col-resize; position: relative; z-index: 2; }
+.traffic-split.has-details .traffic-resizer::after { content: ''; position: absolute; inset: 0 2px; background: var(--border); }
+.traffic-split.has-details .traffic-resizer:hover::after { background: var(--accent); }
+.traffic-split.has-details .traffic-details { display: flex; flex-direction: column; width: 44%; min-width: 340px; max-width: calc(100% - 380px); flex-shrink: 0; }
+
+/* The header sits in the same scrolling box as the rows, so both share one width and the columns line up. */
+.traffic-table { flex: 1; min-height: 0; overflow: auto; outline: none; }
+/* The selected row shows where the keyboard is; the table itself needs no ring. */
+.traffic-table:focus, .traffic-table:focus-visible { outline: none; box-shadow: none; }
+.traffic-row {
+  --cols: 96px 64px 64px minmax(110px, 1fr) minmax(160px, 2.4fr) 92px 72px 78px minmax(90px, 1fr);
+  display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 12px;
+  min-height: 30px; padding: 0 14px; font-size: 12px; border-bottom: 1px solid var(--border-light); cursor: default;
+}
+.traffic-cell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.traffic-cell.num { text-align: right; }
+.traffic-cell.dim { color: var(--text-muted); }
+.traffic-cell.mono { font-family: var(--font-mono); font-size: 11.5px; }
+.traffic-rows .traffic-row:hover { background: var(--surface-hover); }
+.traffic-rows .traffic-row.selected { background: var(--surface-active); }
+.traffic-row .status-pill { font-size: 11px; padding: 1px 6px; }
+.traffic-method { display: inline-flex; align-items: center; gap: 3px; }
+.traffic-method .icon { color: var(--accent-text); flex-shrink: 0; }
+
+.traffic-head {
+  position: sticky; top: 0; z-index: 1; min-height: 32px; background: var(--bg-main);
+  border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted);
+}
+.traffic-sort {
+  display: flex; align-items: center; gap: 3px; height: 32px; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.traffic-sort > span { overflow: hidden; text-overflow: ellipsis; }
+.traffic-sort:hover, .traffic-sort.active { color: var(--text-main); }
+.traffic-sort.c-size, .traffic-sort.c-duration { justify-content: flex-end; }
+
+/* Fewer columns as the list narrows: type and source first, then time and duration, then host and size. */
+@container traffic-list (max-width: 980px) {
+  .traffic-row { --cols: 96px 64px 64px minmax(100px, 1fr) minmax(140px, 2.4fr) 72px 78px; }
+  .traffic-row .c-type, .traffic-row .c-source { display: none; }
+}
+@container traffic-list (max-width: 760px) {
+  .traffic-row { --cols: 60px 64px minmax(90px, 1fr) minmax(120px, 2fr) 68px; column-gap: 10px; }
+  .traffic-row .c-time, .traffic-row .c-duration { display: none; }
+}
+@container traffic-list (max-width: 520px) {
+  .traffic-row { --cols: 56px 60px minmax(0, 1fr); }
+  .traffic-row .c-host, .traffic-row .c-size { display: none; }
+}
+
+.traffic-footer { flex-shrink: 0; padding: 6px 14px; border-top: 1px solid var(--border); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.traffic-empty { padding: 48px 16px; }
+
+/* Details */
+.traffic-details { min-height: 0; background: var(--bg-main); }
+.traffic-exchange { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.traffic-details-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--border); }
+.traffic-details-actions { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.traffic-exchange-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px; user-select: text; gap: 12px; }
+.traffic-url { display: flex; align-items: flex-start; gap: 6px; }
+.traffic-url-text { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.5; word-break: break-all; color: var(--text-main); }
+.traffic-details .exchange-meta { flex-wrap: wrap; row-gap: 6px; }
+.traffic-source-tag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.traffic-details .tabs-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.traffic-details .tab-btn { white-space: nowrap; flex-shrink: 0; }
+.traffic-subtitle { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Narrow windows: the details go under the list instead of beside it. */
+@container traffic (max-width: 860px) {
+  .traffic-split.has-details { flex-direction: column; }
+  .traffic-split.has-details .traffic-resizer { display: none; }
+  .traffic-split.has-details .traffic-list { flex: 1 1 45%; min-height: 160px; }
+  .traffic-split.has-details .traffic-details { width: auto !important; min-width: 0; max-width: none; flex: 1 1 55%; border-top: 1px solid var(--border); }
+}

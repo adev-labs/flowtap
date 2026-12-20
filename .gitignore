@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+*.asar
+
+# Proxy backend: virtual environment, PyInstaller output and caches
+proxy/.venv/
+proxy/build/
+proxy/dist/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# End-to-end test output
+test-results/
+playwright-report/
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local environment
+.env
+.env.*
+
+# Logs and captures
+*.log
+*.har

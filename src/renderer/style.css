@@ -1,0 +1,587 @@
+/* Main window: title bar, tabs, navigation bar and the rename dialog. Builds on theme.css. */
+
+:root {
+  --accent-glow: color-mix(in srgb, var(--accent) 30%, transparent);
+  --header-height: 40px;
+  --nav-height: 44px;
+}
+
+.window-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* Header / Title Bar */
+header.title-bar {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+  padding: 0 12px;
+  z-index: 100;
+}
+
+.traffic-lights-spacer {
+  width: 70px;
+  flex-shrink: 0;
+}
+
+/* Windows draws native window controls on the right (titleBarOverlay). */
+body:not(.platform-mac) .traffic-lights-spacer {
+  display: none;
+}
+
+.tab-container {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-top: 6px;
+  min-width: 0;
+  max-width: 75%;
+  overflow: hidden;
+}
+
+/* Empty area right of the tabs that drags the window. */
+.title-bar-drag-spacer {
+  flex: 1;
+  height: 100%;
+  -webkit-app-region: drag;
+  min-width: 20px;
+}
+
+.tab-list {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-app-region: no-drag;
+}
+
+.tab-list::-webkit-scrollbar { display: none; }
+
+.tab {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  min-width: 140px;
+  max-width: 220px;
+  padding: 0 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s;
+  position: relative;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  -webkit-app-region: no-drag;
+}
+
+.tab.has-profile {
+  border-top: 2px solid var(--profile-color);
+}
+
+.tab:hover {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.tab.active {
+  background: var(--bg-secondary);
+  border-color: var(--border-bright);
+  color: var(--text-main);
+  box-shadow: 0 -2px 10px var(--accent-glow);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* A profile's tab keeps its colour when active: the border colour above would replace it. */
+.tab.active.has-profile {
+  border-top-color: var(--profile-color);
+}
+
+.tab.active.has-profile::after {
+  background: var(--profile-color);
+  box-shadow: 0 0 8px var(--profile-color);
+}
+
+.tab.pinned {
+  min-width: 36px;
+  max-width: 36px;
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.tab.pinned .tab-favicon {
+  margin-right: 0;
+}
+
+.tab-favicon {
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: grayscale(0.2);
+}
+
+.tab-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-close {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-left: 6px;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s;
+  font-size: 14px;
+}
+
+.tab:hover .tab-close { opacity: 0.6; }
+.tab:hover .tab-close:hover { opacity: 1; background: color-mix(in srgb, var(--tint) 10%, transparent); }
+
+.new-tab-btn {
+  width: 28px;
+  height: 28px;
+  margin-left: 8px;
+  border: none;
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.new-tab-btn:hover {
+  background: var(--accent);
+  color: white;
+  transform: scale(1.1);
+}
+
+.new-tab-menu-btn {
+  width: 18px;
+  height: 28px;
+  margin-left: 2px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+}
+
+.new-tab-menu-btn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-main);
+}
+
+/* The active tab's profile, at the start of the address bar. */
+.profile-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 160px;
+  height: 24px;
+  margin-right: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.profile-chip[hidden] { display: none; }
+
+.profile-chip:hover { border-color: var(--border-bright); }
+
+.profile-chip-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--profile-color);
+}
+
+.profile-chip.no-color .profile-chip-dot {
+  background: none;
+  border: 1.5px solid var(--text-muted);
+}
+
+.profile-chip-inspected {
+  display: none;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+}
+
+.profile-chip.inspected .profile-chip-inspected { display: inline; }
+
+.profile-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Navigation Bar */
+nav.navigation-bar {
+  display: flex;
+  align-items: center;
+  height: var(--nav-height);
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.nav-controls, .browser-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-app-region: no-drag;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-main);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.nav-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.95);
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.nav-btn.is-loading {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.nav-btn.is-loading:hover {
+  color: var(--danger);
+}
+
+.nav-btn.style-with-icon {
+  width: auto;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.nav-btn.style-with-icon svg {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.nav-btn.style-with-icon:hover svg {
+  transform: scale(1.08);
+}
+
+.url-container {
+  flex: 1;
+  padding: 0;
+}
+
+.url-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 4px 0 12px;
+  height: 34px;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.site-settings-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 4px;
+  color: var(--text-muted);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.site-settings-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.url-bar input#url-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-main);
+  font-size: 13px;
+  outline: none;
+  padding: 6px 4px;
+  width: auto;
+  border-radius: 0;
+  height: 100%;
+}
+
+.url-bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.go-btn {
+  background: var(--accent);
+  border: none;
+  color: white;
+  padding: 0 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+}
+
+.go-btn.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.go-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Main Content Area */
+main.content-area {
+  flex: 1;
+  position: relative;
+  background: var(--bg-main);
+}
+
+.browser-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
+  z-index: 5;
+}
+
+/* Start screen */
+.start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.start-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.start-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.start-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.start-action {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.start-action:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--accent);
+}
+
+/* Buttons */
+.primary-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+}
+
+.secondary-btn {
+  background: var(--bg-tertiary);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  border-color: var(--border-bright);
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal {
+  background: var(--bg-main);
+  border: 1px solid var(--border-bright);
+  border-radius: 16px;
+  padding: 28px 32px;
+  width: 440px;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal h3 {
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+input[type="text"], input[type="password"], input[type="number"], select {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus { border-color: var(--accent); }
+
+/* Responsive navigation bar */
+@media (max-width: 1080px) {
+  .nav-btn.style-with-icon .btn-label {
+    display: none;
+  }
+
+  .nav-btn.style-with-icon {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* Traffic inspector state on its toolbar button. */
+#mitmproxy-btn { position: relative; }
+#mitmproxy-btn .state-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); opacity: 0.5; flex-shrink: 0; }
+#mitmproxy-btn.is-running .state-dot { background: var(--success); opacity: 1; }

@@ -1,0 +1,148 @@
+{
+  "name": "flowtap",
+  "productName": "Flowtap",
+  "version": "1.0.0",
+  "description": "Visual API workflow runner with a multi-profile browser and a built-in mitmproxy traffic inspector.",
+  "license": "MIT",
+  "author": "adev-labs",
+  "homepage": "https://github.com/adev-labs/flowtap",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adev-labs/flowtap.git"
+  },
+  "bugs": "https://github.com/adev-labs/flowtap/issues",
+  "private": true,
+  "main": "out/main/main.js",
+  "bin": {
+    "flowtap-cli": "out/cli/flowtap-cli.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('out', { recursive: true, force: true })\"",
+    "build:main": "tsc -p tsconfig.build.json",
+    "build:renderer": "node scripts/build-renderer.js",
+    "build:cli": "node scripts/build-cli.js",
+    "setup:proxy": "cd proxy && uv sync",
+    "build:backend": "node scripts/build-backend.js",
+    "check:backend": "node scripts/check-backend.js",
+    "build": "npm run clean && npm run build:main && npm run build:renderer && npm run build:cli",
+    "start": "npm run build && electron .",
+    "dev": "npm run clean && npm run build:main && node scripts/build-renderer.js --dev && electron .",
+    "dist": "npm run build:backend && npm run build && electron-builder",
+    "lint": "eslint src tests playwright.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest",
+    "test:proxy": "cd proxy && uv run pytest -q",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@eslint/js": "^10.0.1",
+    "@grpc/reflection": "^1.0.4",
+    "@lezer/highlight": "^1.2.5",
+    "@playwright/test": "^1.66.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.5",
+    "@types/ws": "^8.18.2",
+    "cm6-graphql": "^1.0.0",
+    "codemirror": "^6.0.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "graphql": "^17.1.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "build": {
+    "appId": "io.github.adev-labs.flowtap",
+    "productName": "Flowtap",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "proxy/dist/mitmweb",
+        "to": "mitmweb"
+      },
+      {
+        "from": "proxy/addons",
+        "to": "proxy-addons",
+        "filter": [
+          "*.py"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "icon": "build/icon.png",
+      "maintainer": "adev-labs",
+      "synopsis": "Visual API workflow runner with a traffic inspector"
+    }
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "@jitl/quickjs-singlefile-cjs-release-sync": "^0.32.0",
+    "protobufjs": "^7.6.6",
+    "quickjs-emscripten-core": "^0.32.0",
+    "ws": "^8.23.4",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "semver": "^7.8.6",
+    "tar": "^8.1.10"
+  }
+}

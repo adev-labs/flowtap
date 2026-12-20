@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "allowJs": false,
+    "checkJs": false,
+    "noEmit": true,
+    "outDir": "./out",
+    "rootDir": ".",
+    "strict": true,
+    "noImplicitAny": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "moduleResolution": "Node16",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "paths": {
+      // Its package.json "exports" names no types, which Node16 resolution needs.
+      "cm6-graphql": ["./node_modules/cm6-graphql/dist/index.d.ts"]
+    },
+    "types": [
+      "node",
+      "electron",
+      "jest"
+    ]
+  },
+  "include": [
+    "src/**/*",
+    "tests/**/*",
+    "playwright.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "out",
+    "dist",
+    "proxy"
+  ]
+}
